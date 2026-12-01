@@ -15,12 +15,12 @@ export function createGraph(svg, nodes, edges, onSelect) {
   svg.replaceChildren();
   const byId = new Map(nodes.map(node => [node.id, node]));
   const defs = svgElement('defs');
-  for (const [id, color] of [['arrow', '#667d99'], ['arrow-active', '#1555ba']]) {
+  for (const id of ['arrow', 'arrow-active']) {
     const marker = svgElement('marker', {
       id, viewBox: '0 0 8 8', refX: 8, refY: 4,
       markerWidth: 8, markerHeight: 8, markerUnits: 'userSpaceOnUse', orient: 'auto',
     });
-    marker.append(svgElement('path', { d: 'M0 0 L8 4 L0 8 Z', fill: color }));
+    marker.append(svgElement('path', { d: 'M0 0 L8 4 L0 8 Z' }));
     defs.append(marker);
   }
   svg.append(defs);
